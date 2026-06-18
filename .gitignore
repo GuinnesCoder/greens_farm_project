@@ -1,0 +1,24 @@
+# Скомпилированные файлы Python (кэш)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# База данных SQLite (чтобы ваши локальные пользователи не улетали на GitHub)
+db.sqlite3
+db.sqlite3-journal
+
+# Временные лог-файлы
+*.log
+
+# Виртуальные окружения (все возможные варианты папок venv)
+venv/
+.venv/
+env/
+.env
+
+# Настройки сред разработки (PyCharm, VS Code и системные файлы macOS/Windows)
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
