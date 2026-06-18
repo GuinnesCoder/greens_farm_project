@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 mb-4 rounded-4 shadow-sm border-0 bg-white text-center">
+    <div class="container-fluid py-4">
+        <h1 class="display-4 fw-bold" style="color: var(--eco-primary);">🌱 Система учета урожая сити-фермы</h1>
+        <p class="col-md-10 mx-auto fs-5 text-muted mt-3">Умный ассистент сити-фермера. Рассчитывайте точные нормы высева семян на площадь лотка, контролируйте всхожесть и коэффициент урожайности ваших посевов.</p>
+        <div class="mt-4">
+            {% if user.is_authenticated %}
+                <a class="btn btn-success btn-lg px-4 me-md-2" href="{% url 'tray_create' %}" role="button">Засеять новый лоток</a>
+                <a class="btn btn-outline-secondary btn-lg px-4" href="{% url 'analytics' %}" role="button">Перейти к аналитике</a>
+            {% else %}
+                <a class="btn btn-success btn-lg px-4 me-md-2" href="{% url 'register' %}" role="button">Создать аккаунт</a>
+                <a class="btn btn-outline-secondary btn-lg px-4" href="{% url 'login' %}" role="button">Войти</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
