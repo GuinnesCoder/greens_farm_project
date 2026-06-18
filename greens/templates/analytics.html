@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Эко-Аналитика сборов урожая</h1>
+
+{% if no_data %}
+    <div class="alert alert-warning border-0 rounded-3 shadow-sm">Для отображения дашборда соберите первый урожай хотя бы с одного лотка.</div>
+{% else %}
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 text-center border-0">
+                <h6 class="text-muted">Всего срезано зелени</h6>
+                <p class="display-6 fw-bold text-success">{{ total_greens_g }} г.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center border-0">
+                <h6 class="text-muted">Средняя урожайность</h6>
+                <p class="display-6 fw-bold text-success">{{ avg_yield|floatformat:2 }}x</p>
+                <small class="text-muted">грамм зелени из 1г семян</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center border-0">
+                <h6 class="text-muted">Эффективность посевов</h6>
+                <p class="display-6 fw-bold text-success">{{ success_rate }}%</p>
+                <small class="text-muted">без плесени и брака</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center border-0">
+                <h6 class="text-muted">Активных лотков на полках</h6>
+                <p class="display-6 fw-bold text-secondary">{{ active_trays }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 border-0 mb-4 shadow-sm">
+        <div>
+            {{ chart_div|safe }}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
