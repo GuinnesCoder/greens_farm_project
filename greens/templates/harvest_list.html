@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: var(--eco-primary);">История сборов урожая</h2>
+    <a href="{% url 'harvest_create' %}" class="btn btn-success">+ Зафиксировать срез</a>
+</div>
+<div class="table-responsive bg-white rounded-4 shadow-sm border-0 p-3">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr class="text-muted">
+                <th>Дата сбора</th>
+                <th>Имя лотка</th>
+                <th>Культура</th>
+                <th>Срезано зелени</th>
+                <th>Урожайность (коэф.)</th>
+                <th>Себестоимость 1г</th>
+                <th>Результат</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for harvest in harvests %}
+            <tr>
+                <td>{{ harvest.actual_harvest_date }}</td>
+                <td><strong>{{ harvest.tray.name }}</strong></td>
+                <td>{{ harvest.tray.crop.name }}</td>
+                <td>{{ harvest.actual_weight_g }} г.</td>
+                <td class="text-success fw-bold">{{ harvest.yield_coefficient|floatformat:2 }}x</td>
+                <td class="text-primary">{{ harvest.cost_per_gram|floatformat:2 }} ₽</td>
+                <td>
+                    {% if harvest.status == 'success' %}
+                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-1">Успех</span>
+                    {% else %}
+                        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-1">Брак (плесень)</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center py-4 text-muted">Сборов урожая еще не зафиксировано. Посадите зелень и дождитесь всходов.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

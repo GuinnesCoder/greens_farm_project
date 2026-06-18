@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: var(--eco-primary);">Выращиваемые культуры</h2>
+    <a href="{% url 'crop_create' %}" class="btn btn-success">+ Добавить культуру</a>
+</div>
+<div class="row g-4">
+    {% for crop in crops %}
+    <div class="col-md-4">
+        <div class="card h-100 border-0 p-3">
+            <div class="card-body">
+                <h5 class="card-title fw-bold text-success">{{ crop.name }}</h5>
+                <hr class="text-muted opacity-25">
+                <p class="card-text mb-1">Плотность высева: <strong>{{ crop.seed_density_g_dm2 }} г/дм²</strong></p>
+                <p class="card-text mb-1">Срок созревания: <strong>{{ crop.standard_growth_days }} дн.</strong></p>
+                <p class="card-text">Цена семян: <strong>{{ crop.seed_cost_per_g }} руб/грамм</strong></p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center p-5">
+        <p class="text-muted">У вас пока нет добавленных культур.</p>
+        <a href="{% url 'crop_create' %}" class="btn btn-success btn-sm">Добавить первую</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
